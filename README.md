@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/akaka63/pixel-animator/actions/workflows/ci.yml/badge.svg)](https://github.com/akaka63/pixel-animator/actions/workflows/ci.yml)
 
+**デモ：** https://akaka63.github.io/pixel-animator/
+
 ドット絵を複数枚描き、コマの切り替えで動きを確認するためのアプリです。
 インストール・ログイン不要で、PC・スマートフォンのブラウザで動きます。
 

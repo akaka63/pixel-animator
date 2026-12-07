@@ -253,3 +253,24 @@ document.addEventListener('keydown', e => {
 resizeCanvas();
 setColor(color);
 refreshAll();
+
+$('exportSheet').onclick = () => {
+  const sheet = document.createElement('canvas');
+  const columns = Math.min(frames.length, 8);
+  sheet.width = columns * N;
+  sheet.height = Math.ceil(frames.length / columns) * N;
+  const output = sheet.getContext('2d');
+  if (!output) return alert('書き出し用のキャンバスを作成できませんでした。');
+  frames.forEach((frame, i) => {
+    output.save();
+    output.translate((i % columns) * N, Math.floor(i / columns) * N);
+    fillCells(output, frame, 1);
+    output.restore();
+  });
+  sheet.toBlob(blob => {
+    if (!blob) return alert('このシートをPNGに変換できませんでした。');
+    const href = URL.createObjectURL(blob);
+    Object.assign(document.createElement('a'), { href, download: 'spritesheet.png' }).click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  });
+};

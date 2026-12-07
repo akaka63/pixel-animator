@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-<header class="app-header"><h1>ドット絵アニメメーカー</h1></header>
+<header class="app-header"><div><h1>ドット絵アニメメーカー</h1><p>コマを描いて再生し、スプライトシートにまとめます。</p></div><a href="https://github.com/akaka63/pixel-animator">GitHub</a></header>
 <main class="grid-side">
   <section>
     <div class="card">
@@ -24,6 +24,7 @@
           <button class="small" id="fAdd">＋ 追加</button>
           <button class="small" id="fDup">複製</button>
           <button class="small danger" id="fDel">削除</button>
+        <button class="small" id="exportSheet">PNGシート</button>
         </div>
       </div>
       <div class="frames" id="frames"></div>
